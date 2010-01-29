@@ -1,0 +1,8 @@
+These motion capture data are extracted from the following package:
+
+http://accad.osu.edu/research/mocap/mocapData/OpenMotion/Female1_bvh.zip
+
+"These motions are absolutely free to use with no type of restrictions"
+
+More information on http://accad.osu.edu/research/mocap/mocap_data.htm
+
