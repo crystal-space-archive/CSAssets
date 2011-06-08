@@ -5,8 +5,8 @@
 		<varlist name="Terrain">
 			<int name="nx">1024</int>
 			<int name="ny">1024</int>
-			<float name="MinAlt">-45.2884</float>
-			<float name="MaxAlt">202.065</float>
+			<float name="MinAlt">-45.245</float>
+			<float name="MaxAlt">202.032</float>
 			<float name="HorizScale">1</float>
 		</varlist>
 		<bool name="WrapFlag">false</bool>
