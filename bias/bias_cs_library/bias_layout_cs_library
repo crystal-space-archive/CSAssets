@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<library xmlns="http://crystalspace3d.org/xml/library">
+  <plugins>
+    <plugin name="genmesh">crystalspace.mesh.loader.genmesh</plugin>
+    <plugin name="genmeshfact">crystalspace.mesh.loader.factory.genmesh</plugin>
+    <plugin name="particles">crystalspace.mesh.loader.particles</plugin>
+    <plugin name="particlesfact">crystalspace.mesh.loader.factory.particles</plugin>
+  </plugins>
+  <shaders>           
+    <shader>
+      <file>/shader/particles/soft-alpha.xml</file>
+    </shader>
+    <shader>
+      <file>/shader/sky/clouds2.xml</file>
+    </shader>
+    <shader>
+      <file>/shader/sky/sky.xml</file>
+    </shader>
+  </shaders>
+  <textures>
+    <texture name="fire1.png">
+      <file>/data/torch/textures/fire1.png</file>
+    </texture>
+    <texture name="perlin0.png">
+      <file>/data/torch/textures/perlin0.png</file>
+    </texture>
+    <texture name="perlin1.png">
+      <file>/data/torch/textures/perlin1.png</file>
+    </texture>
+    <texture name="perlin2.png">
+      <file>/data/torch/textures/perlin2.png</file>
+    </texture>
+    <texture name="perlin3.png">
+      <file>/data/torch/textures/perlin3.png</file>
+    </texture>
+  </textures>
+  <materials>
+    <material name="explo_fire1.png">
+      <texture>fire1.png</texture>
+      <shader type="depthwrite">*null</shader>
+      <shader type="ambient">particles_soft-alpha</shader>
+      <shader type="diffuse">particles_soft-alpha</shader>
+      <shadervar type="texture" name="tex glow">fire1.png</shadervar>
+    </material>
+    <material name="clouds">
+      <texture>perlin0.png</texture>
+      <shader type="depthwrite">*null</shader>
+      <shader type="ambient">clouds2</shader>
+      <shader type="diffuse">*null</shader>
+      <shadervar type="texture" name="noise1">perlin1.png</shadervar>
+      <shadervar type="texture" name="noise2">perlin2.png</shadervar>
+      <shadervar type="texture" name="noise3">perlin3.png</shadervar>
+      <shadervar type="vector2" name="windvec">0.0,0.5</shadervar>
+      <shadervar type="float" name="timeOfDay">1</shadervar>
+    </material>
+    <material name="fog">
+      <texture>perlin0.png</texture>
+      <shader type="depthwrite">*null</shader>
+      <shader type="ambient">clouds2</shader>
+      <shader type="diffuse">*null</shader>
+      <shadervar type="texture" name="noise1">perlin1.png</shadervar>
+      <shadervar type="texture" name="noise2">perlin2.png</shadervar>
+      <shadervar type="texture" name="noise3">perlin3.png</shadervar>
+      <shadervar type="vector2" name="mnvars">2.8,1.0</shadervar>
+      <shadervar type="float" name="timeOfDay">1</shadervar>
+    </material>
+    <material name="sky">
+      <texture>no</texture>
+      <shader type="diffuse">*null</shader>
+      <shader type="ambient">sky</shader>
+    </material>
+  </materials>
+  <meshfact name="torch">
+    <plugin>crystalspace.mesh.loader.factory.particles</plugin>
+    <priority>alpha</priority>
+    <zuse />
+    <params>
+      <material>explo_fire1.png</material>
+      <renderorientation>camface approx</renderorientation>
+      <rotationmode>none</rotationmode>
+      <sortmode>none</sortmode>
+      <integrationmode>linear</integrationmode>
+      <particlesize y="0.119999997318" x="0.119999997318" />
+      <transformmode>local</transformmode>
+      <emitter type="sphere">
+        <enabled>yes</enabled>
+        <uniformvelocity>yes</uniformvelocity>
+        <emissionrate>50</emissionrate>
+        <radius>0.117255</radius>
+        <position y="0" x="0" z="0" />
+        <initialvelocity y="1" x="0" z="0" />
+        <mass max="1.0" min="1.0" />
+        <initialttl max="0.3" min="0.2" />
+        <placement>volume</placement>
+      </emitter>
+      <effector type="lincolor">
+        <color blue="0.1" green="0.4" red="0.7" time="1" />
+        <color blue="0.1" green="0.4" red="0.7" time="0.9" />
+        <color blue="0.09" green="0.36" red="0.63" time="0.8" />
+        <color blue="0.08" green="0.32" red="0.56" time="0.6" />
+        <color blue="0.06" green="0.24" red="0.42" time="0.5" />
+        <color blue="0.04" green="0.16" red="0.28" time="0.4" />
+        <color blue="0.02" green="0.08" red="0.14" time="0.3" />
+        <color blue="0.0" green="0.0" red="0.0" time="0.1" />
+        <color blue="0.0" green="0.0" red="0.0" time="0" />
+      </effector>
+    </params>
+  </meshfact>
+</library>
